@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="Project Potential — academics, discipline, schedule and memory training.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Project Potential</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1017;--panel:#171c27;--panel2:#202737;--text:#f2f5fb;--muted:#a5afc1;--accent:#8ca8ff;--line:#2c3547;--good:#78d6a4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 14px;max-width:900px;margin:auto}h1{margin:0;font-size:28px}header p{color:var(--muted);margin:5px 0 0}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 16px;max-width:900px;margin:auto;position:sticky;top:0;background:#0d1017ed;z-index:2}
+nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 13px;font:inherit;white-space:nowrap}
+nav button.active,.btn.primary{background:var(--accent);color:#10131b;border-color:var(--accent);font-weight:700}
+main{max-width:900px;margin:auto;padding:10px 16px 50px}.tab{display:none}.tab.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:20px;margin:4px 0 12px}h3{font-size:16px;margin:0 0 10px}
+.muted{color:var(--muted)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+input,textarea,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0e1420;color:var(--text);font:inherit}
+.check{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.check:last-child{border:0}.check input{width:20px;height:20px;accent-color:var(--accent)}
+button{cursor:pointer}.task{display:flex;align-items:center;gap:8px;margin:8px 0}.task span{flex:1}.task.done span{text-decoration:line-through;color:var(--muted)}
+.small{font-size:13px}.stat{font-size:28px;font-weight:750}.bar{height:9px;background:#2a3344;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);width:0}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>Project Potential</h1><p>Build discipline. Improve academics. Track progress.</p></header>
+<nav id="nav">
+<button class="active" data-tab="today">Today</button><button data-tab="schedule">Schedule</button><button data-tab="academics">Academics</button><button data-tab="training">Memory</button><button data-tab="progress">Progress</button>
+</nav>
+<main>
+<section class="tab active" id="today">
+<div class="card"><h2>Daily discipline</h2><p class="muted small">Check off each habit as you complete it.</p><div id="habits"></div><div class="row"><div><div class="stat" id="score">0/5</div><div class="muted small">Today's habits</div></div><div><div class="bar"><i id="scorebar"></i></div></div></div></div>
+<div class="card"><h2>Today's top 3 priorities</h2><div id="priorities"></div><button class="btn" id="addPriority">+ Add priority</button></div>
+</section>
+<section class="tab" id="schedule">
+<div class="card"><h2>Weekly schedule</h2><p class="muted small">Based on the schedule you shared. Adjust it as needed.</p><div id="week"></div></div>
+</section>
+<section class="tab" id="academics">
+<div class="card"><h2>Assignment tracker</h2><div class="row"><div><label>Assignment</label><input id="assignmentName" placeholder="e.g. Biology worksheet"></div><div><label>Due date</label><input id="assignmentDue" type="date"></div></div><label>Class</label><input id="assignmentClass" placeholder="e.g. Biology"><p><button class="btn primary" id="addAssignment">Add assignment</button></p><div id="assignments"></div></div>
+<div class="card"><h2>Grade goals</h2><p class="muted small">Set a target for each class and update your current grade.</p><div id="grades"></div><button class="btn" id="addGrade">+ Add class</button></div>
+</section>
+<section class="tab" id="training">
+<div class="card"><h2>Memory & observation</h2><p class="muted">Short, harmless exercises to practice attention and recall.</p><div id="exercise"></div><button class="btn primary" id="newExercise">New exercise</button></div>
+<div class="card"><h3>Recall challenge</h3><p>Study these words for 20 seconds, then cover them and try to recall as many as you can:</p><p id="words"><b>lantern · river · marble · compass · cedar · window · violin</b></p><button class="btn" id="hideWords">Hide words</button><button class="btn" id="showWords">Show words</button></div>
+</section>
+<section class="tab" id="progress">
+<div class="card"><h2>Progress overview</h2><div class="row"><div><div class="stat" id="habitRate">0%</div><div class="muted small">Habit completion today</div></div><div><div class="stat" id="assignmentRate">0/0</div><div class="muted small">Assignments completed</div></div></div></div>
+<div class="card"><h2>Weekly reflection</h2><label>What went well?</label><textarea id="wentWell" rows="2" placeholder="Write a quick reflection..."></textarea><label>What should improve next week?</label><textarea id="improve" rows="2" placeholder="One thing to work on..."></textarea><button class="btn primary" id="saveReflection">Save reflection</button><p id="saved" class="muted small"></p></div>
+<div class="card"><h2>Data</h2><p class="muted small">Your information is saved in this browser on this device. Clearing browser data can erase it. It does not automatically sync to other devices.</p><button class="btn" id="exportData">Export backup</button><label>Restore backup</label><input type="file" id="importData" accept="application/json"></div>
+</section>
+</main><footer>Project Potential · Your progress is saved on this device</footer>
+<script>
+const KEY='projectPotential.v1';
+const defaults={habits:{},priorities:['List three important tasks','Complete one focused 25-minute study block','Start an important task before recreational screen time','Make progress on overdue work','Prepare for tomorrow'],assignments:[],grades:[],reflection:{wentWell:'',improve:''}};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(defaults)}catch(e){data=structuredClone(defaults)}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function dayKey(){return new Date().toISOString().slice(0,10)}
+const habitNames=['Write three most important tasks','Complete a focused 25-minute study block','Start an important task before recreational screen time','Make progress on overdue work','Prepare for tomorrow'];
+function render(){
+ const today=dayKey();data.habits[today] ||= {};
+ document.getElementById('habits').innerHTML=habitNames.map((h,i)=>`<label class="check"><input type="checkbox" data-habit="${i}" ${data.habits[today][i]?'checked':''}><span>${h}</span></label>`).join('');
+ const n=habitNames.filter((_,i)=>data.habits[today][i]).length;document.getElementById('score').textContent=`${n}/5`;document.getElementById('scorebar').style.width=(n*20)+'%';
+ document.getElementById('priorities').innerHTML=data.priorities.map((p,i)=>`<div class="task"><span>${esc(p)}</span><button class="btn" data-del-priority="${i}">×</button></div>`).join('');
+ const days=[['Monday','School 7:30 AM–2:30 PM · Home around 3 PM · Homework 3:15–4:15 PM · Baseball 4:30–7 PM'],['Tuesday','School · Ski after school if planned · Check urgent homework and prepare for tomorrow'],['Wednesday','School · Homework · Baseball 4:30–7 PM'],['Thursday','School · Ski after school if planned · Check urgent homework'],['Friday','School · Ski after school if planned · Review upcoming assignments'],['Saturday','Academic catch-up for about 1 hour · Ski / free time'],['Sunday','Catch up and study · Weekly review · Prepare for the week']];
+ document.getElementById('week').innerHTML=days.map(d=>`<div class="item"><b>${d[0]}</b><div class="muted small">${d[1]}</div></div>`).join('');
+ document.getElementById('assignments').innerHTML=data.assignments.length?data.assignments.map((a,i)=>`<div class="task ${a.done?'done':''}"><input type="checkbox" data-assignment="${i}" ${a.done?'checked':''}><span><b>${esc(a.name)}</b><div class="muted small">${esc(a.clazz||'')} ${a.due?'· Due '+a.due:''}</div></span><button class="btn" data-del-assignment="${i}">×</button></div>`).join(''):'<p class="muted small">No assignments yet.</p>';
+ document.getElementById('grades').innerHTML=data.grades.map((g,i)=>`<div class="item"><div class="row"><div><label>Class</label><input data-grade-name="${i}" value="${esc(g.name)}"></div><div><label>Current grade (%)</label><input type="number" min="0" max="100" data-grade-current="${i}" value="${g.current??''}"></div><div><label>Goal (%)</label><input type="number" min="0" max="100" data-grade-goal="${i}" value="${g.goal??90}"></div></div></div>`).join('');
+ document.getElementById('habitRate').textContent=(n*20)+'%';let done=data.assignments.filter(a=>a.done).length;document.getElementById('assignmentRate').textContent=`${done}/${data.assignments.length}`;
+ document.getElementById('wentWell').value=data.reflection.wentWell||'';document.getElementById('improve').value=data.reflection.improve||'';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+document.addEventListener('change',e=>{let t=e.target;if(t.dataset.habit!==undefined){data.habits[dayKey()][t.dataset.habit]=t.checked;save()}if(t.dataset.assignment!==undefined){data.assignments[+t.dataset.assignment].done=t.checked;save()}if(t.dataset.gradeName!==undefined)data.grades[+t.dataset.gradeName].name=t.value;if(t.dataset.gradeCurrent!==undefined)data.grades[+t.dataset.gradeCurrent].current=t.value;if(t.dataset.gradeGoal!==undefined)data.grades[+t.dataset.gradeGoal].goal=t.value;if(t.dataset.gradeName!==undefined||t.dataset.gradeCurrent!==undefined||t.dataset.gradeGoal!==undefined)save()});
+document.addEventListener('click',e=>{let t=e.target;if(t.dataset.delPriority!==undefined){data.priorities.splice(+t.dataset.delPriority,1);save()}if(t.dataset.delAssignment!==undefined){data.assignments.splice(+t.dataset.delAssignment,1);save()}});
+document.getElementById('addPriority').onclick=()=>{let p=prompt('What is one priority?');if(p){data.priorities.push(p);save()}};
+document.getElementById('addAssignment').onclick=()=>{let name=document.getElementById('assignmentName').value.trim();if(!name)return;data.assignments.push({name,clazz:document.getElementById('assignmentClass').value,due:document.getElementById('assignmentDue').value,done:false});document.getElementById('assignmentName').value='';save()};
+document.getElementById('addGrade').onclick=()=>{data.grades.push({name:'New class',current:'',goal:90});save()};
+const exercises=['Look around a room for 30 seconds. Then list five details you remember without looking again.','Read a short paragraph from a book. Close it and summarize the main idea from memory.','Choose five ordinary objects nearby. Study their positions, look away, then recall where each was.','After a class or study session, explain three things you learned without checking your notes.','Listen carefully to a short conversation or explanation, then summarize the main points respectfully.'];let ex=0;function setExercise(){document.getElementById('exercise').textContent=exercises[ex%exercises.length]}document.getElementById('newExercise').onclick=()=>{ex++;setExercise()};
+document.getElementById('hideWords').onclick=()=>document.getElementById('words').textContent='[Words hidden]';document.getElementById('showWords').onclick=()=>document.getElementById('words').innerHTML='<b>lantern · river · marble · compass · cedar · window · violin</b>';
+document.getElementById('saveReflection').onclick=()=>{data.reflection={wentWell:document.getElementById('wentWell').value,improve:document.getElementById('improve').value};save();document.getElementById('saved').textContent='Reflection saved.'};
+document.getElementById('exportData').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=u;a.download='project-potential-backup.json';a.click();URL.revokeObjectURL(u)};
+document.getElementById('importData').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{data=JSON.parse(await f.text());save();alert('Backup restored.')}catch(err){alert('That backup file could not be read.')}};
+setExercise();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
